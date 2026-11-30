@@ -25,6 +25,22 @@ plant-platform/
 
 Prerequisites: [uv](https://docs.astral.sh/uv/), [just](https://just.systems/) and Docker.
 
+### First run after cloning this scaffold (once only)
+
+The scaffold ships without two generated files. Create and commit them before anything else:
+
+```bash
+just setup                                         # creates uv.lock
+just db
+just manage makemigrations accounts downtime       # creates the initial migrations
+git add uv.lock apps/portal/portal/*/migrations/0001_initial.py
+git commit -m "Add lockfile and initial migrations"
+```
+
+CI and the Docker build both require these files.
+
+### Every day
+
 ```bash
 cp .env.example .env          # the POSTGRES_* values are all local dev needs
 just setup                    # install packages and dev tools
