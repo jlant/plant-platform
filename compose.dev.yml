@@ -1,0 +1,6 @@
+# Local development only: expose PostgreSQL to the host so `just dev` can reach it.
+# Used by the justfile together with docker-compose.yml; never used on the server.
+services:
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"
