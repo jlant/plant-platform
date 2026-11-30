@@ -1,0 +1,10 @@
+[project]
+name = "plantcore"
+version = "0.1.0"
+description = "Plant domain rules shared by the portal, jobs and agents (no Django)"
+requires-python = ">=3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
