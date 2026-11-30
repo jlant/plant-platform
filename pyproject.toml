@@ -1,0 +1,42 @@
+[project]
+name = "plant-platform"
+version = "0.1.0"
+description = "Internal tools for the plant: web apps, jobs and shared domain code"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.uv]
+# The root only ties the workspace together; it is not itself installed.
+package = false
+
+[tool.uv.workspace]
+members = ["apps/portal", "libs/plantcore"]
+
+[dependency-groups]
+dev = [
+    "factory-boy>=3.3",
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["apps/portal", "libs/plantcore/src"]
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, Django-specific checks
+select = ["E", "F", "I", "B", "UP", "DJ"]
+
+[tool.ruff.lint.per-file-ignores]
+# Settings modules build on each other with `from .base import *`.
+"apps/portal/config/settings/*.py" = ["F403", "F405"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+django_find_project = false
+pythonpath = ["apps/portal"]
+testpaths = ["libs/plantcore/tests", "apps/portal/tests"]
+addopts = "-ra --strict-markers"
