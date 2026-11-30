@@ -123,7 +123,9 @@ class ReasonCode(models.Model):
                 .first()
             )
             if prefix and not code_matches_category(self.code, prefix):
-                raise ValidationError({"code": f"Codes in this category must start with {prefix}-."})
+                raise ValidationError(
+                    {"code": f"Codes in this category must start with {prefix}-."}
+                )
 
     @property
     def type(self) -> DowntimeType:
