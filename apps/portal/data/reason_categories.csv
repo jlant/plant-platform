@@ -1,0 +1,10 @@
+code,name,downtime_type,sort_order,description
+NSH,Not scheduled,not_scheduled,10,No production planned for the machine. Excluded from OEE.
+PLN,Planned stop,planned_stop,20,Stops agreed in advance. Excluded from availability.
+SET,Setup and changeover,setup,30,Planned work to change job or roll and return to spec. Counts against availability.
+MEC,Mechanical,unplanned,40,Mechanical failures and stoppages.
+ELC,Electrical and controls,unplanned,50,"Electrical, PLC, drive and software faults."
+MAT,Material,unplanned,60,Missing or defective material.
+LAB,Labor,unplanned,70,No one available to run the machine.
+QUA,Quality,unplanned,80,Stops to check or hold product for quality.
+OTH,Other,unplanned,90,Anything not covered above. A note is required.

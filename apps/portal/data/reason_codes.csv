@@ -1,0 +1,18 @@
+code,category,name,description,requires_note,sort_order,legacy_source,legacy_codes
+NSH-NOSCHED,NSH,Not scheduled,"No orders, holiday or planned shutdown.",false,10,,
+PLN-BREAK,PLN,Break / lunch,Scheduled break or lunch.,false,10,Legacy downtime DB,BRK
+PLN-PM,PLN,Preventive maintenance,Maintenance on the published PM schedule.,false,20,Legacy downtime DB,PM
+PLN-MEETING,PLN,Meeting / training,"Shift meeting, safety talk or training.",false,30,,
+SET-CHANGE,SET,Job changeover,Changing to a new job or product.,false,10,Legacy downtime DB,CHG
+SET-ROLL,SET,Master roll change,Loading a new master roll.,false,20,,
+SET-TRUEUP,SET,True-up / adjustment,Adjusting the machine back to spec after setup. (Meaning to be confirmed.),false,30,,
+MEC-FAIL,MEC,Mechanical breakdown,A mechanical part failed and needs repair.,false,10,Legacy downtime DB,MECH
+MEC-JAM,MEC,Jam / minor stoppage,Short stop the operator clears without maintenance.,false,20,Legacy downtime DB,JAM
+MEC-CRASH,MEC,Crash,Machine crash. (Meaning to be confirmed.),false,30,,
+ELC-FAIL,ELC,Electrical fault,"Motor, drive, sensor or wiring fault.",false,10,Legacy downtime DB,ELEC
+ELC-CTRL,ELC,Controls / PLC fault,"PLC, HMI or software fault.",false,20,,
+MAT-WAIT,MAT,Waiting on material,Material not at the machine when needed.,false,10,Legacy downtime DB,MAT
+MAT-DEFECT,MAT,Defective material,Incoming material unusable or out of spec.,false,20,,
+LAB-NOOP,LAB,No operator,No trained operator available.,false,10,Legacy downtime DB,OPR
+QUA-HOLD,QUA,Quality check / hold,Stopped to check or hold product for quality.,false,10,Legacy downtime DB,QC
+OTH-OTHER,OTH,Other (note required),Use only when no other code fits; describe the cause in the note.,true,10,Legacy downtime DB,OTH

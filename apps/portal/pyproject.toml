@@ -1,0 +1,20 @@
+[project]
+name = "portal"
+version = "0.1.0"
+description = "Plant web portal: reason codes now, downtime and dashboards later"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.1",
+    "django-simple-history>=3.8",
+    "gunicorn>=23.0",
+    "plantcore",
+    "psycopg[binary]>=3.2",
+    "whitenoise>=6.9",
+]
+
+[tool.uv]
+# A Django project run from its folder, not an installable library.
+package = false
+
+[tool.uv.sources]
+plantcore = { workspace = true }

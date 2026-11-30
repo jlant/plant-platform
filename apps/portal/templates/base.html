@@ -1,0 +1,45 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Plant Platform{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #f6f7f9; --surface: #ffffff; --text: #1b1f24; --muted: #5b6470;
+      --border: #dde1e6; --accent: #1f5fa8;
+      --planned: #2f7d4f; --setup: #8a5a00; --unplanned: #b3261e; --excluded: #5b6470;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171b; --surface: #1c2026; --text: #e6e9ed; --muted: #9aa3ad;
+        --border: #313740; --accent: #7ab0f0;
+        --planned: #6cc58e; --setup: #e0b04a; --unplanned: #f28b82; --excluded: #9aa3ad;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+           font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; }
+    header a { color: var(--text); text-decoration: none; font-weight: 600; }
+    header nav a { font-weight: 400; color: var(--accent); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+    a { color: var(--accent); }
+    h1 { font-size: 1.5rem; margin: 8px 0 4px; }
+    .lead { color: var(--muted); margin: 0 0 24px; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="{% url 'downtime:reason-code-list' %}">Plant Platform</a>
+      <nav><a href="{% url 'admin:index' %}">Admin</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
