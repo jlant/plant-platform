@@ -122,4 +122,7 @@ LOGGING = {
         "console": {"class": "logging.StreamHandler", "formatter": "plain"},
     },
     "root": {"handlers": ["console"], "level": "INFO"},
+    "loggers": {
+        "django.utils.autoreload": {"level": "WARNING"},
+    },
 }
