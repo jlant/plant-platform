@@ -18,9 +18,9 @@ db:
 db-stop:
     {{compose_dev}} stop db
 
-# Run the development server
-dev: db
-    cd apps/portal && uv run --env-file ../../.env python manage.py runserver
+# Run the development server (optionally on another port: `just dev 8001`)
+dev port="8000": db
+    cd apps/portal && uv run --env-file ../../.env python manage.py runserver {{port}}
 
 # Run any manage.py command, e.g. `just manage migrate`
 manage *args:
