@@ -1,4 +1,5 @@
-{% load static %}<!doctype html>
+{% load static django_htmx %}
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -29,9 +30,10 @@
     h1 { font-size: 1.5rem; margin: 8px 0 4px; }
     .lead { color: var(--muted); margin: 0 0 24px; }
   </style>
+  {% htmx_script %}
   {% block head %}{% endblock %}
 </head>
-<body>
+<body hx-headers:inherited='{"x-csrftoken": "{{ csrf_token }}"}'>
   <header>
     <div class="wrap">
       <a href="{% url 'downtime:reason-code-list' %}">Plant Platform</a>
