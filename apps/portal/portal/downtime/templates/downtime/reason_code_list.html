@@ -1,63 +1,76 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Downtime reason codes · Plant Platform{% endblock %}
 
 {% block head %}
-<style>
-  .category { background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-              margin-bottom: 16px; overflow: hidden; }
-  .category h2 { font-size: 1.05rem; margin: 0; padding: 12px 16px;
-                 display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap;
-                 border-bottom: 1px solid var(--border); }
-  .category h2 .desc { font-weight: 400; color: var(--muted); font-size: .9rem; }
-  .type { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-  .type-not_scheduled, .type-planned_stop { color: var(--excluded); }
-  .type-setup { color: var(--setup); }
-  .type-unplanned { color: var(--unplanned); }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 8px 16px; vertical-align: top; }
-  th { font-size: .8rem; color: var(--muted); font-weight: 600; }
-  tr + tr td { border-top: 1px solid var(--border); }
-  code { font: 600 .9rem ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
-  .muted { color: var(--muted); }
-</style>
+<link rel="stylesheet" href="{% static 'portal/css/portal.css' %}">
 {% endblock %}
 
 {% block content %}
-<h1>Downtime reason codes</h1>
-<p class="lead">The plant's master list. Changes are made by administrators and recorded with who
-made them and when.</p>
+<div class="mb-4">
+  <h1 class="h2 mb-1">Downtime reason codes</h1>
+  <p class="lead text-body-secondary mb-0">
+    The plant's master list. Changes are made by administrators and recorded with who
+    made them and when.
+  </p>
+</div>
 
 {% for category in categories %}
-  <section class="category">
-    <h2>
-      <span>{{ category.code }} · {{ category.name }}</span>
-      <span class="type type-{{ category.downtime_type }}">{{ category.get_downtime_type_display }}</span>
-      {% if category.description %}<span class="desc">{{ category.description }}</span>{% endif %}
-    </h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Code</th><th>Reason</th><th>When to use</th><th>Replaces</th></tr>
-        </thead>
-        <tbody>
-          {% for reason in category.reason_codes.all %}
-            <tr>
-              <td><code>{{ reason.code }}</code></td>
-              <td>{{ reason.name }}{% if reason.requires_note %} <span class="muted">(note required)</span>{% endif %}</td>
-              <td class="muted">{{ reason.description }}</td>
-              <td class="muted">{% for alias in reason.legacy_aliases.all %}{{ alias.legacy_code }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}</td>
-            </tr>
-          {% empty %}
-            <tr><td colspan="4" class="muted">No active codes in this category.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header d-flex flex-wrap align-items-baseline gap-2">
+      <h2 class="h5 mb-0 fw-semibold">
+        {{ category.code }} · {{ category.name }}
+      </h2>
+      <span class="badge downtime-badge downtime-type-{{ category.downtime_type }}">
+        {{ category.get_downtime_type_display }}
+      </span>
+      {% if category.description %}
+        <span class="small text-body-secondary ms-md-1">{{ category.description }}</span>
+      {% endif %}
     </div>
-  </section>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" class="ps-3">Code</th>
+              <th scope="col">Reason</th>
+              <th scope="col">When to use</th>
+              <th scope="col" class="pe-3">Replaces</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for reason in category.reason_codes.all %}
+              <tr>
+                <td class="ps-3 text-nowrap"><code>{{ reason.code }}</code></td>
+                <td>
+                  {{ reason.name }}
+                  {% if reason.requires_note %}
+                    <span class="badge rounded-pill text-bg-warning ms-1">note required</span>
+                  {% endif %}
+                </td>
+                <td class="text-body-secondary">{{ reason.description }}</td>
+                <td class="pe-3 text-body-secondary text-nowrap">
+                  {% for alias in reason.legacy_aliases.all %}{{ alias.legacy_code }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="text-center text-body-secondary py-3">
+                  No active codes in this category.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 {% empty %}
-  <p class="muted">No reason codes yet. An administrator can load the master list with
-  <code>just import-codes</code>.</p>
+  <div class="alert alert-secondary mb-0" role="alert">
+    No reason codes yet. An administrator can load the master list with
+    <code>just import-codes</code>.
+  </div>
 {% endfor %}
 {% endblock %}

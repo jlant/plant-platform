@@ -5,43 +5,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Plant Platform{% endblock %}</title>
-  <style>
-    :root {
-      --bg: #f6f7f9; --surface: #ffffff; --text: #1b1f24; --muted: #5b6470;
-      --border: #dde1e6; --accent: #1f5fa8;
-      --planned: #2f7d4f; --setup: #8a5a00; --unplanned: #b3261e; --excluded: #5b6470;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #14171b; --surface: #1c2026; --text: #e6e9ed; --muted: #9aa3ad;
-        --border: #313740; --accent: #7ab0f0;
-        --planned: #6cc58e; --setup: #e0b04a; --unplanned: #f28b82; --excluded: #9aa3ad;
-      }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text);
-           font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; }
-    header a { color: var(--text); text-decoration: none; font-weight: 600; }
-    header nav a { font-weight: 400; color: var(--accent); }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
-    a { color: var(--accent); }
-    h1 { font-size: 1.5rem; margin: 8px 0 4px; }
-    .lead { color: var(--muted); margin: 0 0 24px; }
-  </style>
-  {% htmx_script %}
+
+  <!-- Local Bootstrap 5 CSS -->
+  <link href="{% static 'vendor/bootstrap-5.3.9/bootstrap.min.css' %}" rel="stylesheet">
+
+  <!-- Local custom styles -->
+  <link rel="stylesheet" href="{% static 'portal/css/portal.css' %}">
+
+  <!-- Local HTMX 4 (avoid loading a second HTMX build via django_htmx if already included here) -->
+  <script src="{% static 'vendor/htmx-4.0.1/htmx.min.js' %}" defer></script>
   {% block head %}{% endblock %}
 </head>
-<body hx-headers:inherited='{"x-csrftoken": "{{ csrf_token }}"}'>
-  <header>
-    <div class="wrap">
-      <a href="{% url 'downtime:reason-code-list' %}">Plant Platform</a>
-      <nav><a href="{% url 'admin:index' %}">Admin</a></nav>
+<body hx-headers:inherited='{"x-csrftoken": "{{ csrf_token|escapejs }}"}'>
+  <nav class="navbar navbar-dark bg-dark mb-4 shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand fw-bold mb-0" href="{% url 'downtime:reason-code-list' %}">Plant Platform</a>
+      <a class="btn btn-outline-light btn-sm" href="{% url 'admin:index' %}">Admin</a>
     </div>
-  </header>
-  <main class="wrap">
+  </nav>
+
+  <main class="container {% block container_class %}{% endblock %}">
     {% block content %}{% endblock %}
   </main>
+
+  <!-- Local Bootstrap 5 JS Bundle -->
+  <script src="{% static 'vendor/bootstrap-5.3.9/bootstrap.bundle.min.js' %}" defer></script>
 </body>
 </html>

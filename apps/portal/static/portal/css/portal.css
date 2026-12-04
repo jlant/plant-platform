@@ -1,0 +1,24 @@
+/* static/portal/css/portal.css */
+.downtime-badge {
+  font-weight: 500;
+}
+
+.downtime-type-planned_stop {
+  background-color: var(--bs-primary);
+  color: #fff;
+}
+
+.downtime-type-setup {
+  background-color: var(--bs-info);
+  color: var(--bs-dark);
+}
+
+.downtime-type-unplanned {
+  background-color: var(--bs-danger);
+  color: #fff;
+}
+
+.downtime-type-not_scheduled {
+  background-color: var(--bs-secondary);
+  color: #fff;
+}
