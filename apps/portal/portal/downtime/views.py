@@ -7,7 +7,7 @@ from .models import ReasonCategory, ReasonCode
 
 def reason_code_list(request: HttpRequest) -> HttpResponse:
     """The active master list, readable by anyone on the network."""
-    active_codes = ReasonCode.objects.filter(is_active=True).prefetch_related("legacy_aliases")
+    active_codes = ReasonCode.objects.filter(is_active=True)
     categories = ReasonCategory.objects.filter(is_active=True).prefetch_related(
         Prefetch("reason_codes", queryset=active_codes)
     )

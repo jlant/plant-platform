@@ -70,6 +70,9 @@ Codes seen in other legacy programs, mapped tentatively until their meaning is c
 crash → MEC-CRASH, true-up → SET-TRUEUP, not scheduled → NSH-NOSCHED, master roll change →
 SET-ROLL. Add each as a legacy alias (with its program as the source) once confirmed.
 
+The legacy mappings are kept accessible in the admin to translate historical data, and are not shown on the public webpage.
+
+
 ## Open questions
 
 1. Do changeovers count against availability? (See above.)
