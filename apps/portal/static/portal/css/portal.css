@@ -4,12 +4,12 @@
 }
 
 .downtime-type-planned_stop {
-  background-color: var(--bs-primary);
+  background-color: var(--bs-secondary);
   color: #fff;
 }
 
 .downtime-type-setup {
-  background-color: var(--bs-info);
+  background-color: var(--bs-warning);
   color: var(--bs-dark);
 }
 

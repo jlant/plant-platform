@@ -1,4 +1,4 @@
-{% load static django_htmx %}
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,12 +12,11 @@
   <!-- Local custom styles -->
   <link rel="stylesheet" href="{% static 'portal/css/portal.css' %}">
 
-  <!-- Local HTMX 4 (avoid loading a second HTMX build via django_htmx if already included here) -->
+  <!-- Local HTMX 4 -->
   <script src="{% static 'vendor/htmx-4.0.1/htmx.min.js' %}" defer></script>
-  {% block head %}{% endblock %}
 </head>
 <body hx-headers:inherited='{"x-csrftoken": "{{ csrf_token|escapejs }}"}'>
-  <nav class="navbar navbar-dark bg-dark mb-4 shadow-sm">
+  <nav class="navbar bg-dark mb-4 shadow-sm" data-bs-theme="dark">
     <div class="container d-flex justify-content-between align-items-center">
       <a class="navbar-brand fw-bold mb-0" href="{% url 'downtime:reason-code-list' %}">Plant Platform</a>
       <a class="btn btn-outline-light btn-sm" href="{% url 'admin:index' %}">Admin</a>
