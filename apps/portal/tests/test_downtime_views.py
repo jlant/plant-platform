@@ -6,7 +6,7 @@ from .factories import LegacyCodeAliasFactory, ReasonCodeFactory
 pytestmark = pytest.mark.django_db
 
 
-def test_list_shows_active_codes_and_their_legacy_codes(client):
+def test_list_shows_active_codes_but_not_their_legacy_codes(client):
     alias = LegacyCodeAliasFactory(legacy_code="JAM")
     response = client.get(reverse("downtime:reason-code-list"))
 
