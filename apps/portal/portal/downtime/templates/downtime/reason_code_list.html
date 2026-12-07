@@ -14,46 +14,44 @@
 
 {% for category in categories %}
   <div class="card mb-4 shadow-sm">
-    <div class="card-header d-flex flex-wrap align-items-baseline gap-2">
-      <h2 class="h5 mb-0 fw-semibold">
-        {{ category.code }} · {{ category.name }}
-      </h2>
-      <span class="badge downtime-badge downtime-type-{{ category.downtime_type }}">
-        {{ category.get_downtime_type_display }}
-      </span>
+    <div class="card-header">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h2 class="h5 mb-0 fw-semibold">
+          {{ category.code }} · {{ category.name }}
+        </h2>
+        <span class="badge downtime-badge downtime-type-{{ category.downtime_type }} ms-auto">
+          {{ category.get_downtime_type_display }}
+        </span>
+      </div>
       {% if category.description %}
-        <span class="small text-body-secondary ms-md-1">{{ category.description }}</span>
+        <p class="small text-body-secondary mt-1 mb-0">{{ category.description }}</p>
       {% endif %}
     </div>
     <div class="card-body p-0">
       <div class="table-responsive">
-        <table class="table table-hover table-sm align-middle mb-0">
+        <table class="table table-hover table-sm align-middle mb-0" style="table-layout: fixed;">
           <thead class="table-light">
             <tr>
-              <th scope="col" class="ps-3">Code</th>
-              <th scope="col">Reason</th>
+              <th scope="col" class="ps-3" style="width: 7.5rem;">Code</th>
+              <th scope="col" style="width: 35%;">Reason</th>
               <th scope="col">When to use</th>
-              <th scope="col" class="pe-3">Replaces</th>
             </tr>
           </thead>
           <tbody>
             {% for reason in category.reason_codes.all %}
               <tr>
                 <td class="ps-3 text-nowrap"><code>{{ reason.code }}</code></td>
-                <td>
+                <td class="text-break">
                   {{ reason.name }}
                   {% if reason.requires_note %}
                     <span class="badge rounded-pill text-bg-warning ms-1">note required</span>
                   {% endif %}
                 </td>
-                <td class="text-body-secondary">{{ reason.description }}</td>
-                <td class="pe-3 text-body-secondary text-nowrap">
-                  {% for alias in reason.legacy_aliases.all %}{{ alias.legacy_code }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}
-                </td>
+                <td class="text-body-secondary text-break">{{ reason.description }}</td>
               </tr>
             {% empty %}
               <tr>
-                <td colspan="4" class="text-center text-body-secondary py-3">
+                <td colspan="3" class="text-center text-body-secondary py-3">
                   No active codes in this category.
                 </td>
               </tr>
