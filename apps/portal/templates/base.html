@@ -14,6 +14,8 @@
 
   <!-- Local HTMX 4 -->
   <script src="{% static 'vendor/htmx-4.0.1/htmx.min.js' %}" defer></script>
+
+  {% block head %}{% endblock %}
 </head>
 <body hx-headers:inherited='{"x-csrftoken": "{{ csrf_token|escapejs }}"}'>
   <nav class="navbar bg-dark mb-4 shadow-sm" data-bs-theme="dark">

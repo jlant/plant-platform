@@ -22,3 +22,27 @@
   background-color: var(--bs-secondary);
   color: #fff;
 }
+
+.reason-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.reason-table th:nth-child(1),
+.reason-table td:nth-child(1) {
+  width: 7.5rem;
+}
+
+.reason-table th:nth-child(2),
+.reason-table td:nth-child(2) {
+  width: 35%;
+}
+
+/* Column 3 automatically takes the remaining width */
+
+/* Keep fixed layout comfortable on narrow screens */
+@media (max-width: 575.98px) {
+  .reason-table {
+    min-width: 36rem;
+  }
+}

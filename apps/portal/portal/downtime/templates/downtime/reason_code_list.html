@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load static %}
 
 {% block title %}Downtime reason codes · Plant Platform{% endblock %}
 
@@ -29,11 +28,11 @@
     </div>
     <div class="card-body p-0">
       <div class="table-responsive">
-        <table class="table table-hover table-sm align-middle mb-0" style="table-layout: fixed;">
+        <table class="table table-hover table-sm align-middle mb-0 reason-table">
           <thead class="table-light">
             <tr>
-              <th scope="col" class="ps-3" style="width: 7.5rem;">Code</th>
-              <th scope="col" style="width: 35%;">Reason</th>
+              <th scope="col" class="ps-3">Code</th>
+              <th scope="col">Reason</th>
               <th scope="col">When to use</th>
             </tr>
           </thead>
