@@ -15,11 +15,10 @@ Starting a new project with the latest HTMX release.
 
 ## Consequences
 
-- The htmx attribute inheritance is now explicit, so parent attributes reach children
-  only when marked with an :inherited suffix.
-- Error responses are now swapped into the page. In htmx 4 only 204 and 304 responses
-  skip the swap by default, so a server-rendered 422 now goes into the target element
-  instead of being discarded.
+- base.html sets hx-headers:inherited with the CSRF token;
+  test_csrf_token_reaches_htmx_requests guards it.
+- Views returning form errors should respond with status 422, and htmx will swap the
+  partial into place.
 - Most examples online are still htmx 2. htmx 4.0 ships under npm's next tag rather than
   latest, so most tutorials, Stack Overflow answers, and AI suggestions will default to
   htmx 2 syntax for a while. When something doesn't work, check the migration guide
