@@ -12,7 +12,7 @@ def test_list_shows_active_codes_but_not_their_legacy_codes(client):
 
     assert response.status_code == 200
     assert alias.reason_code.code in response.content.decode()
-    assert "JAM" not in response.content.decode()
+    assert alias.legacy_code not in response.content.decode()
 
 
 def test_list_hides_inactive_codes(client):
