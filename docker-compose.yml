@@ -1,7 +1,16 @@
 # Server stack: PostgreSQL, the portal under Gunicorn, and Caddy in front.
 # Compose reads .env for both the ${...} values below and the containers' environment.
+
+# Reusable logging settings: at most 3 files of 10 MB per container
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   db:
+    logging: *default-logging
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
@@ -17,6 +26,7 @@ services:
       retries: 10
 
   web:
+    logging: *default-logging
     build: .
     restart: unless-stopped
     env_file:
@@ -31,6 +41,7 @@ services:
       - "8000"
 
   caddy:
+    logging: *default-logging
     image: caddy:2-alpine
     restart: unless-stopped
     ports:

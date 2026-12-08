@@ -76,6 +76,7 @@ Updates:
 git pull --ff-only
 docker compose up -d --build
 docker image prune -f
+docker builder prune -f
 ```
 
 The app runs over HTTP until IT issues a certificate ([ADR-003](docs/adr/0003-http-until-certificate.md)).
